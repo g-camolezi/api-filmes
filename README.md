@@ -39,6 +39,27 @@ Se quiser resetar os dados para o estado original, apague o arquivo `db/filmes.d
 
 ---
 
+## 🌐 Deploy no Render (site no ar, sem precisar rodar local)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/g-camolezi/api-filmes)
+
+O projeto já vem com um `render.yaml` configurado. Clique no botão acima, faça
+login/crie conta no [Render](https://render.com) (dá pra entrar com a conta do
+GitHub), autorize o acesso ao repositório e confirme a criação do serviço — em
+alguns minutos o site fica no ar num link tipo `https://api-filmes.onrender.com`.
+
+A partir daí, **todo `git push` na branch `main` atualiza o site sozinho**
+(deploy automático).
+
+> ⚠️ **Importante — plano gratuito do Render:** o serviço "dorme" depois de ~15 min
+> sem acessos (o primeiro acesso depois disso demora uns 30-50s pra "acordar"), e o
+> disco **não é permanente** — sempre que o serviço reinicia (por inatividade ou por
+> um novo deploy), o banco volta pro estado original com os 10 filmes de exemplo.
+> Pra essa aula isso é até bom (cada turma começa do zero), mas filmes criados via
+> `POST`/`PUT` pelos alunos **não ficam salvos entre uma aula e outra**.
+
+---
+
 ## 🗂️ Modelo de dados (`filmes`)
 
 ```json

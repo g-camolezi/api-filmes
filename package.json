@@ -4,6 +4,9 @@
   "description": "API + site simples de filmes/séries para aula de introdução a APIs REST",
   "private": true,
   "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
