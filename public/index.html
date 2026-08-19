@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini TMDB - Filmes</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #14141c;
+      color: #eee;
+      margin: 0;
+      padding: 2rem;
+    }
+    header {
+      max-width: 900px;
+      margin: 0 auto 2rem auto;
+    }
+    h1 { margin-bottom: 0.2rem; }
+    header p { color: #aaa; }
+    header a { color: #ffb703; }
+    .filtros {
+      max-width: 900px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filtros input, .filtros button {
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #1f1f2b;
+      color: #eee;
+      font-size: 0.9rem;
+    }
+    .filtros button {
+      background: #ffb703;
+      color: #14141c;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    #lista {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+    .filme {
+      background: #1f1f2b;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #2c2c3a;
+      display: flex;
+      gap: 1rem;
+    }
+    .filme img {
+      width: 100px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #2c2c3a;
+      flex-shrink: 0;
+    }
+    .filme .info { flex: 1; min-width: 0; }
+    .filme h2 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.2rem;
+    }
+    .filme .meta {
+      color: #ffb703;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .filme .sinopse {
+      color: #ccc;
+      font-size: 0.92rem;
+      margin-bottom: 0.6rem;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
+    .badge {
+      background: #2c2c3a;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.78rem;
+      color: #ddd;
+    }
+    .diretor { font-size: 0.85rem; color: #999; }
+    #status { max-width: 900px; margin: 0 auto 1rem auto; color: #999; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 Mini TMDB</h1>
+    <p>
+      Site simples pra visualizar os filmes cadastrados na API.
+      Documentação completa (Swagger) em <a href="/api-docs">/api-docs</a>.
+    </p>
+  </header>
+
+  <div class="filtros">
+    <input type="number" id="filtroAno" placeholder="Filtrar por ano (ex: 2021)" />
+    <input type="text" id="filtroGenero" placeholder="Filtrar por gênero (ex: acao)" />
+    <button onclick="carregarFilmes()">Filtrar</button>
+    <button onclick="limparFiltros()">Limpar</button>
+  </div>
+
+  <div id="status">Carregando filmes...</div>
+  <div id="lista"></div>
+
+  <script>
+    const listaEl = document.getElementById("lista");
+    const statusEl = document.getElementById("status");
+
+    async function carregarFilmes() {
+      const ano = document.getElementById("filtroAno").value;
+      const genero = document.getElementById("filtroGenero").value;
+
+      const params = new URLSearchParams();
+      if (ano) params.set("ano", ano);
+      if (genero) params.set("generos", genero);
+
+      statusEl.textContent = "Carregando filmes...";
+      listaEl.innerHTML = "";
+
+      try {
+        const resposta = await fetch("/api/filmes?" + params.toString());
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          statusEl.textContent = "Erro ao buscar filmes: " + (dados.mensagem || resposta.status);
+          return;
+        }
+
+        statusEl.textContent = `${dados.total} filme(s) encontrado(s).`;
+        renderizarFilmes(dados.filmes);
+      } catch (err) {
+        statusEl.textContent = "Não foi possível conectar à API. Ela está rodando?";
+        console.error(err);
+      }
+    }
+
+    function renderizarFilmes(filmes) {
+      listaEl.innerHTML = "";
+
+      filmes.forEach((filme) => {
+        const div = document.createElement("div");
+        div.className = "filme";
+
+        const generosHtml = (filme.generos || [])
+          .map((g) => `<span class="badge">${g}</span>`)
+          .join("");
+
+        const diretorHtml = filme.diretor
+          ? `Direção: ${filme.diretor.nome} (${filme.diretor.nacionalidade})`
+          : "Direção: não informada";
+
+        const urlImagem =
+          filme.imagem || `https://placehold.co/300x450/2c2c3a/999?text=Sem+imagem`;
+
+        div.innerHTML = `
+          <img src="${urlImagem}" alt="Pôster de ${filme.titulo}" loading="lazy" />
+          <div class="info">
+            <h2>${filme.titulo}</h2>
+            <div class="meta">${filme.ano} • ⭐ ${filme.nota ?? "sem nota"}</div>
+            <div class="badges">${generosHtml}</div>
+            <div class="sinopse">${filme.sinopse ?? ""}</div>
+            <div class="diretor">${diretorHtml}</div>
+          </div>
+        `;
+
+        listaEl.appendChild(div);
+      });
+    }
+
+    function limparFiltros() {
+      document.getElementById("filtroAno").value = "";
+      document.getElementById("filtroGenero").value = "";
+      carregarFilmes();
+    }
+
+    carregarFilmes();
+  </script>
+</body>
+</html>

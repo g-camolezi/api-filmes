@@ -1,0 +1,5 @@
+node_modules/
+db/filmes.db
+db/filmes.db-wal
+db/filmes.db-shm
+*.log
