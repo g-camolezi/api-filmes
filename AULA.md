@@ -4,7 +4,8 @@ Roteiro pronto pra dar aula com esse projeto pra turma de jovens. Pensado pra se
 lido pelo professor/monitor enquanto a galera acompanha na tela (projetor) e depois
 reproduz no próprio computador.
 
-**Duração sugerida:** 1h30 a 2h (dá pra cortar o Bloco 6 se o tempo apertar).
+**Duração sugerida:** 1h45 a 2h15 (dá pra cortar o Bloco 6 e/ou o Bloco 7 se o
+tempo apertar — nenhum dos dois é pré-requisito pros seguintes).
 **Pré-requisito:** Node.js instalado, projeto já clonado, `npm install` já rodado
 antes da aula (pra não perder tempo baixando pacotes na frente da turma) — **ou**
 use o site já publicado (veja abaixo) e pule essa etapa inteira.
@@ -250,7 +251,68 @@ Deixe a turma clicar em "Try it out" em algum endpoint e rodar sem usar terminal
 
 ---
 
-## 🏆 Bloco 7 — Desafio final (15–20 min)
+## 🐍 Bloco 7 — Testando em Python (15 min)
+
+Mostre que a mesma API responde igual, não importa a ferramenta — curl, Swagger ou
+código. Se a turma tiver Python instalado (`pip install requests`), roda isso num
+arquivo `.py` ou no terminal interativo do Python:
+
+```python
+import requests
+
+BASE_URL = "https://api-filmes-qggs.onrender.com"
+
+# GET simples — lista todos os filmes
+resposta = requests.get(f"{BASE_URL}/api/filmes")
+print(resposta.status_code, resposta.json())
+
+# GET com path param — busca um filme específico
+resposta = requests.get(f"{BASE_URL}/api/filmes/1")
+print(resposta.status_code, resposta.json())
+
+# GET com query param — filtra por ano
+resposta = requests.get(f"{BASE_URL}/api/filmes", params={"ano": 2021})
+print(resposta.status_code, resposta.json())
+
+# Login — pega o token
+resposta = requests.post(
+    f"{BASE_URL}/api/auth/login",
+    json={"usuario": "admin", "senha": "1234"},
+)
+token = resposta.json()["token"]
+headers = {"Authorization": f"Bearer {token}"}
+
+# POST — cria um filme (rota protegida, precisa do token)
+novo_filme = {
+    "titulo": "Oppenheimer",
+    "ano": 2023,
+    "nota": 8.9,
+    "generos": ["drama", "historia"],
+    "diretor": {"nome": "Christopher Nolan", "nacionalidade": "Reino Unido"},
+    "imagem": "https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_(film).jpg",
+}
+resposta = requests.post(f"{BASE_URL}/api/filmes", headers=headers, json=novo_filme)
+print(resposta.status_code, resposta.json())
+filme_id = resposta.json()["id"]
+
+# DELETE — apaga o filme que acabou de criar (também precisa do token)
+resposta = requests.delete(f"{BASE_URL}/api/filmes/{filme_id}", headers=headers)
+print(resposta.status_code, resposta.json())
+```
+
+Destaque as diferenças pra quem já viu `curl`/Swagger:
+- `requests.get(url, params={...})` monta o `?ano=2021` sozinho — você passa um
+  dicionário Python em vez de escrever a URL na mão.
+- `json={...}` faz duas coisas de uma vez: transforma o dicionário Python em JSON
+  **e** já manda o header `Content-Type: application/json` sozinho — no `curl` você
+  tinha que escrever esse header manualmente.
+- O token continua sendo um **header comum** (`headers = {"Authorization": ...}`) —
+  mesma ideia de sempre, só que guardado numa variável Python em vez de colado no
+  comando.
+
+---
+
+## 🏆 Bloco 8 — Desafio final (15–20 min)
 
 Passe esses desafios pra turma resolver sozinha (em duplas, se a turma for grande):
 
