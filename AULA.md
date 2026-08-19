@@ -6,14 +6,15 @@ reproduz no próprio computador.
 
 **Duração sugerida:** 1h30 a 2h (dá pra cortar o Bloco 6 se o tempo apertar).
 **Pré-requisito:** Node.js instalado, projeto já clonado, `npm install` já rodado
-antes da aula (pra não perder tempo baixando pacotes na frente da turma).
+antes da aula (pra não perder tempo baixando pacotes na frente da turma) — **ou**
+use o site já publicado (veja abaixo) e pule essa etapa inteira.
 
 > 🌐 **Site já está no ar:** https://api-filmes-qggs.onrender.com — se a turma não
 > tiver o ambiente configurado (ou o Wi-Fi local for ruim pra `npm install`), dá pra
-> fazer a aula inteira só trocando `http://localhost:3000` por essa URL nos
-> comandos. Único cuidado: no plano gratuito o servidor "dorme" com inatividade e o
-> banco reseta a cada reinício — bom até pra começar a aula sempre com os mesmos 10
-> filmes de exemplo.
+> fazer a aula inteira só trocando `http://localhost:3000` por essa URL em todos os
+> comandos abaixo, sem instalar nada. Único cuidado: no plano gratuito o servidor
+> "dorme" com inatividade e o banco reseta a cada reinício — bom até pra sempre
+> começar a aula com os mesmos 10 filmes de exemplo.
 
 ---
 
@@ -65,6 +66,10 @@ pedidos na porta 3000. Mostre as 3 URLs que aparecem:
 | Site (visual, pros humanos) | http://localhost:3000 |
 | Documentação Swagger | http://localhost:3000/api-docs |
 | API (o "garçom" de verdade) | http://localhost:3000/api/filmes |
+
+> Se estiver usando o site já publicado em vez de rodar local, pule direto pra
+> abrir essas mesmas URLs trocando `localhost:3000` por
+> `api-filmes-qggs.onrender.com`.
 
 Abra o site no navegador e mostre os cards de filme com pôster, nota e sinopse —
 **esse frontend não guarda dado nenhum, ele só pergunta pra API**. Depois abra a
@@ -245,7 +250,7 @@ Passe esses desafios pra turma resolver sozinha (em duplas, se a turma for grand
 ## 💬 Perguntas de fixação pro fim da aula
 
 - Qual a diferença entre GET e POST?
-- Por que o DELETE precisa de token e o GET não?
+- Por que o POST/PUT/DELETE precisam de token e o GET não?
 - O que significa um `400` vs um `404` vs um `500`?
 - Onde fica o "endereço" de um recurso (path) e onde ficam os "filtros" (query)?
 - Por que a imagem do filme não fica guardada dentro do banco de dados?
@@ -259,3 +264,5 @@ Passe esses desafios pra turma resolver sozinha (em duplas, se a turma for grand
 - Se a turma usa **Windows/cmd.exe** (e não Git Bash), os comandos com `\` no final
   da linha e aspas simples `'...'` **não funcionam igual** — use o guia
   `COMANDOS-CMD.md`, que tem a sintaxe correta pro Prompt de Comando.
+- Se for usar o site publicado no Render em vez de rodar local, avise a turma antes
+  de começar que o primeiro acesso pode demorar uns 30-50s (o servidor "acorda").

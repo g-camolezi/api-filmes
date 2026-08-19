@@ -1,9 +1,9 @@
 # 🎬 Mini TMDB — API + Site (projeto didático)
 
 API REST simples de filmes/séries, feita para uma **aula de introdução a APIs REST**.
-Objetivo: explorar via `curl` (cmd) e depois via Python (`requests`) os conceitos de
-**headers x body**, **path params x query params**, **JSON**, **autenticação com
-token** e **status codes**.
+Objetivo: explorar via `curl` e Python (`requests`) os conceitos de **headers x
+body**, **path params x query params**, **JSON**, **autenticação com token** e
+**status codes**.
 
 Stack: **Node.js + Express + SQLite** (arquivo local, sem instalar servidor de banco)
 + **Swagger/OpenAPI** gerado automaticamente + um **site HTML simples** pra visualizar
@@ -14,9 +14,48 @@ os filmes.
 
 ---
 
-## 🚀 Como rodar
+## 🌐 Site no ar
 
-Pré-requisito: [Node.js](https://nodejs.org/) instalado (qualquer versão 18+).
+Não precisa instalar nada pra testar — o projeto já está publicado:
+
+| O quê | URL |
+|---|---|
+| 🎞️ Site (lista de filmes) | https://api-filmes-qggs.onrender.com |
+| 📘 Documentação Swagger | https://api-filmes-qggs.onrender.com/api-docs |
+| 🔌 API (base) | https://api-filmes-qggs.onrender.com/api/filmes |
+
+> ⚠️ **Plano gratuito do Render:** o serviço "dorme" depois de ~15 min sem acessos
+> (o primeiro acesso depois disso demora uns 30-50s pra "acordar"), e o disco
+> **não é permanente** — a cada reinício (por inatividade ou por um novo deploy) o
+> banco volta pro estado original, com os 10 filmes de exemplo. Bom pra sempre
+> começar a aula do zero, mas filmes criados por `POST`/`PUT` não ficam salvos
+> pra sempre.
+
+Todo o resto deste README usa `http://localhost:3000` nos exemplos (rodando
+local) — **funciona do mesmo jeito trocando por `https://api-filmes-qggs.onrender.com`**,
+sem mudar mais nada no comando.
+
+### Publicar sua própria cópia
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/g-camolezi/api-filmes)
+
+O repositório já vem com um `render.yaml` configurado. Clique no botão acima, crie
+conta/faça login no [Render](https://render.com) (dá pra entrar com a conta do
+GitHub), autorize o acesso ao repositório e confirme a criação do serviço — em
+alguns minutos o site fica no ar num link parecido. A partir daí, **todo `git push`
+na branch `main` atualiza o site sozinho** (deploy automático).
+
+> ⚠️ Se o build falhar com um erro de compilação do `better-sqlite3` (algo como
+> `has no member named 'This'` vindo do `node-gyp`), é porque o Render escolheu uma
+> versão do Node muito nova, incompatível com o módulo nativo do banco. O
+> `render.yaml` já fixa `NODE_VERSION: 20.18.1` pra evitar isso — se ainda assim
+> acontecer, confira em Settings → Environment se essa variável está definida.
+
+---
+
+## 🚀 Como rodar localmente
+
+Pré-requisito: [Node.js](https://nodejs.org/) instalado (versão 18 a 22).
 
 ```bash
 npm install
@@ -26,50 +65,16 @@ npm start
 Isso já cria e popula o banco SQLite (`db/filmes.db`) automaticamente na primeira
 execução, com 10 filmes de exemplo. Depois, é só abrir:
 
-| O quê | URL local |
+| O quê | URL |
 |---|---|
 | 🎞️ Site (lista de filmes) | http://localhost:3000 |
 | 📘 Documentação Swagger | http://localhost:3000/api-docs |
 | 🔌 API (base) | http://localhost:3000/api/filmes |
 
-> 🌐 **O site também está no ar, sem precisar rodar nada:**
-> **https://api-filmes-qggs.onrender.com** (Swagger em `/api-docs`). Veja a seção
-> de deploy mais abaixo para detalhes/limitações do plano gratuito.
-
 Para parar o servidor: `Ctrl + C` no terminal.
 
 Se quiser resetar os dados para o estado original, apague o arquivo `db/filmes.db`
 (e `db/filmes.db-wal` / `db/filmes.db-shm`, se existirem) e rode `npm start` de novo.
-
----
-
-## 🌐 Deploy no Render (site no ar, sem precisar rodar local)
-
-✅ **Já está no ar:** https://api-filmes-qggs.onrender.com (site) e
-https://api-filmes-qggs.onrender.com/api-docs (Swagger).
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/g-camolezi/api-filmes)
-
-O projeto já vem com um `render.yaml` configurado. Pra criar sua própria cópia,
-clique no botão acima, faça login/crie conta no [Render](https://render.com) (dá
-pra entrar com a conta do GitHub), autorize o acesso ao repositório e confirme a
-criação do serviço — em alguns minutos o site fica no ar num link parecido.
-
-> ⚠️ Se o build falhar com um erro de compilação do `better-sqlite3` (algo como
-> `has no member named 'This'` vindo do `node-gyp`), é porque o Render escolheu uma
-> versão do Node muito nova, incompatível com o módulo nativo do banco. O
-> `render.yaml` já fixa `NODE_VERSION: 20.18.1` pra evitar isso — se ainda assim
-> acontecer, confira em Settings → Environment se essa variável está definida.
-
-A partir daí, **todo `git push` na branch `main` atualiza o site sozinho**
-(deploy automático).
-
-> ⚠️ **Importante — plano gratuito do Render:** o serviço "dorme" depois de ~15 min
-> sem acessos (o primeiro acesso depois disso demora uns 30-50s pra "acordar"), e o
-> disco **não é permanente** — sempre que o serviço reinicia (por inatividade ou por
-> um novo deploy), o banco volta pro estado original com os 10 filmes de exemplo.
-> Pra essa aula isso é até bom (cada turma começa do zero), mas filmes criados via
-> `POST`/`PUT` pelos alunos **não ficam salvos entre uma aula e outra**.
 
 ---
 
@@ -84,7 +89,7 @@ A partir daí, **todo `git push` na branch `main` atualiza o site sozinho**
   "sinopse": "Após os eventos devastadores de Guerra Infinita...",
   "generos": ["acao", "aventura", "ficcao"],
   "diretor": { "nome": "Anthony Russo", "nacionalidade": "EUA" },
-  "imagem": "https://placehold.co/300x450/1f1f2b/ffb703?text=Vingadores%3A+Ultimato"
+  "imagem": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg"
 }
 ```
 
@@ -98,7 +103,7 @@ A partir daí, **todo `git push` na branch `main` atualiza o site sozinho**
 
 ## 📌 Endpoints
 
-Base URL local: `http://localhost:3000`
+Base URL local: `http://localhost:3000` (ou `https://api-filmes-qggs.onrender.com`, ver acima).
 
 ### `GET /api/filmes` — lista todos os filmes
 
@@ -314,6 +319,8 @@ curl -i -X DELETE http://localhost:3000/api/filmes/10 \
   -H "Authorization: Bearer $TOKEN"
 ```
 
+> No `cmd.exe` (Windows) essa sintaxe não funciona — veja **[`COMANDOS-CMD.md`](./COMANDOS-CMD.md)**.
+
 ### Em Python (`requests`) — ótimo pra segunda parte da aula:
 
 ```python
@@ -362,8 +369,8 @@ print(resposta_token_errado.status_code, resposta_token_errado.json())
 | `200 OK` | GET, PUT e DELETE bem-sucedidos |
 | `201 Created` | POST bem-sucedido (filme criado) |
 | `400 Bad Request` | Faltou campo obrigatório, ou campo com tipo errado, ou JSON malformado |
-| `401 Unauthorized` | DELETE sem header `Authorization`, ou login com usuário/senha errados |
-| `403 Forbidden` | DELETE com token presente, porém inválido/expirado |
+| `401 Unauthorized` | POST/PUT/DELETE sem header `Authorization`, ou login com usuário/senha errados |
+| `403 Forbidden` | POST/PUT/DELETE com token presente, porém inválido/expirado |
 | `404 Not Found` | id de filme que não existe, ou rota da API que não existe |
 | `500 Internal Server Error` | Erro inesperado no servidor (demonstrado em `/api/erro-forcado`) |
 
@@ -401,6 +408,7 @@ outro site) — basta mandar essa URL no campo `imagem` ao criar/atualizar um fi
 ```bash
 curl -X PUT http://localhost:3000/api/filmes/1 \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
   -d '{
     "titulo": "Vingadores: Ultimato",
     "ano": 2019,
@@ -417,10 +425,12 @@ Se o campo vier vazio (`null`), o site mostra um placeholder cinza no lugar
 
 - CORS está liberado (`cors()` sem restrições) — dá pra testar direto do navegador/console também.
 - Todas as respostas de erro são **JSON estruturado** (nunca a página de erro HTML padrão do Express).
+- `POST`, `PUT` e `DELETE` exigem token; só `GET` é público.
 - O token é um JWT bem simples, assinado com um segredo fixo no código (`middleware/auth.js`) —
   deixado assim de propósito, só pra fins didáticos. **Não é seguro para produção.**
 - O banco é um arquivo SQLite (`db/filmes.db`), populado automaticamente na primeira execução
-  (veja `db/database.js`). Apague o arquivo para resetar os dados.
+  (veja `db/database.js`). Apague o arquivo para resetar os dados localmente — no deploy do
+  Render isso acontece sozinho a cada reinício (ver seção "Site no ar" acima).
 - A documentação Swagger é gerada automaticamente a partir de comentários `@openapi` nos
   arquivos de `routes/*.js` (usando `swagger-jsdoc` + `swagger-ui-express`) — em `/api-docs`
   dá pra testar os endpoints direto pelo navegador com o botão "Try it out".
@@ -442,7 +452,8 @@ aula2/
 │   └── index.html          # site simples de visualização
 ├── server.js                # ponto de entrada (Express, Swagger, CORS, etc)
 ├── swagger.js                 # configuração do swagger-jsdoc
-├── AULA.md                      # roteiro de aula pronto (pra quem vai ensinar)
-├── COMANDOS-CMD.md               # comandos curl adaptados pro cmd.exe (Windows)
+├── render.yaml                  # configuração de deploy no Render
+├── AULA.md                        # roteiro de aula pronto (pra quem vai ensinar)
+├── COMANDOS-CMD.md                  # comandos curl adaptados pro cmd.exe (Windows)
 └── package.json
 ```

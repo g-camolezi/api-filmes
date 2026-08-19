@@ -4,21 +4,17 @@ Os exemplos do `README.md` usam sintaxe de **bash/Git Bash** (`\` no fim da linh
 aspas simples `'...'`). Isso **não funciona no Prompt de Comando do Windows**
 (`cmd.exe`). Este guia traz os mesmos comandos adaptados pro `cmd.exe`, já usando
 **imagens reais de pôster** (hospedadas no Wikimedia, o mesmo serviço que hospeda
-as imagens da Wikipédia) em vez dos placeholders cinza.
+as imagens da Wikipédia) em vez de placeholders.
 
-> Pré-requisito: o servidor precisa estar rodando (`npm start`) em outra janela do
-> cmd, ou os comandos abaixo não vão ter ninguém pra responder.
->
-> **Alternativa sem instalar nada:** o site já está no ar em
-> **https://api-filmes-qggs.onrender.com** — nesse caso troque
-> `http://localhost:3000` por essa URL em todos os comandos abaixo (não precisa
-> rodar `npm start`). Único detalhe: no plano gratuito o banco reseta quando o
-> servidor reinicia por inatividade, então filmes criados não ficam salvos pra
-> sempre.
+> **Servidor:** use `npm start` local (outra janela do cmd) **ou** use o site já
+> publicado em **https://api-filmes-qggs.onrender.com** — nesse caso, troque
+> `http://localhost:3000` por essa URL em todos os comandos abaixo, sem instalar
+> nada. No plano gratuito do Render o banco reseta quando o servidor reinicia por
+> inatividade, então filmes criados por lá não ficam salvos pra sempre.
 
-> 🔐 **`POST` e `PUT` agora são rotas protegidas** (só o `GET` é público). Antes de
-> criar ou atualizar um filme você precisa fazer login e usar o token — veja o
-> passo "Login" logo abaixo antes de tentar os exemplos de `POST`/`PUT`.
+> **🔐 Atenção:** `POST`, `PUT` e `DELETE` são rotas protegidas (só o `GET` é
+> público). Faça o **Passo 0 — Login** antes de tentar qualquer um dos exemplos
+> abaixo.
 
 ---
 
