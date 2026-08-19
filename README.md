@@ -376,6 +376,30 @@ print(resposta_token_errado.status_code, resposta_token_errado.json())
 
 ---
 
+## 🗄️ Olhando o banco de dados de verdade
+
+O site e a API são só duas formas de olhar pro mesmo banco SQLite
+(`db/filmes.db`). Pra mostrar o banco cru, sem instalar nada extra (rodando
+local, com o projeto já clonado):
+
+```bash
+npm run mostrar-banco
+```
+
+Isso imprime a tabela `filmes` exatamente como o SQLite guarda — os campos
+`generos` e `diretor` aparecem como **texto JSON puro** (ex:
+`'["acao","aventura"]'`), sem o tratamento que a API faz antes de responder (veja
+`db/helpers.js`). Bom pra mostrar a diferença entre "o que o banco guarda" e "o
+que a API entrega".
+
+Prefere uma visão tipo planilha? Abra o mesmo arquivo `db/filmes.db` com o
+[DB Browser for SQLite](https://sqlitebrowser.org/) (gratuito, multiplataforma).
+
+> Esse comando só funciona **local** — o banco do site publicado no Render roda
+> num servidor sem acesso via terminal.
+
+---
+
 ## 🖼️ Como funciona o campo `imagem`
 
 O banco **não guarda a foto em si**, só guarda um **texto com o endereço (URL)** de
@@ -442,7 +466,8 @@ aula2/
 ├── db/
 │   ├── database.js     # conexão SQLite + criação da tabela + seed inicial
 │   ├── helpers.js       # conversão linha do banco <-> objeto JS/JSON
-│   └── filmes.db        # criado automaticamente (não versionar)
+│   ├── mostrar-banco.js  # script pra imprimir a tabela crua no terminal
+│   └── filmes.db          # criado automaticamente (não versionar)
 ├── middleware/
 │   └── auth.js          # geração e verificação do token Bearer
 ├── routes/

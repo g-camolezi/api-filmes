@@ -76,6 +76,23 @@ Abra o site no navegador e mostre os cards de filme com pôster, nota e sinopse 
 mesma URL da API (`/api/filmes`) direto no navegador e mostre o JSON cru. Compare:
 "o site pega esse texto feio e desenha bonito pra gente".
 
+**Bônus — mostrando o banco de dados de verdade:** o site e a API são só duas
+"vitrines" pros mesmos dados. Quem quiser ver o banco por trás de tudo (o arquivo
+`db/filmes.db`) sem instalar nenhum programa extra, roda no terminal (com o
+servidor rodando local — não funciona contra o site publicado):
+
+```bash
+npm run mostrar-banco
+```
+
+Isso imprime a tabela `filmes` **crua**, exatamente como o SQLite guarda — repare
+que os campos `generos` e `diretor` aparecem como texto JSON puro (ex:
+`'["acao","aventura"]'`), sem o tratamento bonito que a API faz antes de responder.
+Bom gancho pra explicar: "o banco guarda texto simples; é a API que transforma isso
+em JSON estruturado pra quem está do outro lado". Quem preferir uma visão tipo
+planilha, dá pra abrir o mesmo arquivo `db/filmes.db` com o
+[DB Browser for SQLite](https://sqlitebrowser.org/) (gratuito).
+
 ---
 
 ## 📬 Bloco 3 — Primeira requisição: GET (15 min)
