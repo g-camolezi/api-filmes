@@ -26,11 +26,15 @@ npm start
 Isso já cria e popula o banco SQLite (`db/filmes.db`) automaticamente na primeira
 execução, com 10 filmes de exemplo. Depois, é só abrir:
 
-| O quê | URL |
+| O quê | URL local |
 |---|---|
 | 🎞️ Site (lista de filmes) | http://localhost:3000 |
 | 📘 Documentação Swagger | http://localhost:3000/api-docs |
 | 🔌 API (base) | http://localhost:3000/api/filmes |
+
+> 🌐 **O site também está no ar, sem precisar rodar nada:**
+> **https://api-filmes-qggs.onrender.com** (Swagger em `/api-docs`). Veja a seção
+> de deploy mais abaixo para detalhes/limitações do plano gratuito.
 
 Para parar o servidor: `Ctrl + C` no terminal.
 
@@ -41,12 +45,21 @@ Se quiser resetar os dados para o estado original, apague o arquivo `db/filmes.d
 
 ## 🌐 Deploy no Render (site no ar, sem precisar rodar local)
 
+✅ **Já está no ar:** https://api-filmes-qggs.onrender.com (site) e
+https://api-filmes-qggs.onrender.com/api-docs (Swagger).
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/g-camolezi/api-filmes)
 
-O projeto já vem com um `render.yaml` configurado. Clique no botão acima, faça
-login/crie conta no [Render](https://render.com) (dá pra entrar com a conta do
-GitHub), autorize o acesso ao repositório e confirme a criação do serviço — em
-alguns minutos o site fica no ar num link tipo `https://api-filmes.onrender.com`.
+O projeto já vem com um `render.yaml` configurado. Pra criar sua própria cópia,
+clique no botão acima, faça login/crie conta no [Render](https://render.com) (dá
+pra entrar com a conta do GitHub), autorize o acesso ao repositório e confirme a
+criação do serviço — em alguns minutos o site fica no ar num link parecido.
+
+> ⚠️ Se o build falhar com um erro de compilação do `better-sqlite3` (algo como
+> `has no member named 'This'` vindo do `node-gyp`), é porque o Render escolheu uma
+> versão do Node muito nova, incompatível com o módulo nativo do banco. O
+> `render.yaml` já fixa `NODE_VERSION: 20.18.1` pra evitar isso — se ainda assim
+> acontecer, confira em Settings → Environment se essa variável está definida.
 
 A partir daí, **todo `git push` na branch `main` atualiza o site sozinho**
 (deploy automático).

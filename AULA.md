@@ -8,6 +8,13 @@ reproduz no próprio computador.
 **Pré-requisito:** Node.js instalado, projeto já clonado, `npm install` já rodado
 antes da aula (pra não perder tempo baixando pacotes na frente da turma).
 
+> 🌐 **Site já está no ar:** https://api-filmes-qggs.onrender.com — se a turma não
+> tiver o ambiente configurado (ou o Wi-Fi local for ruim pra `npm install`), dá pra
+> fazer a aula inteira só trocando `http://localhost:3000` por essa URL nos
+> comandos. Único cuidado: no plano gratuito o servidor "dorme" com inatividade e o
+> banco reseta a cada reinício — bom até pra começar a aula sempre com os mesmos 10
+> filmes de exemplo.
+
 ---
 
 ## 🎯 Objetivo da aula

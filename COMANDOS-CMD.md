@@ -8,6 +8,13 @@ as imagens da Wikipédia) em vez dos placeholders cinza.
 
 > Pré-requisito: o servidor precisa estar rodando (`npm start`) em outra janela do
 > cmd, ou os comandos abaixo não vão ter ninguém pra responder.
+>
+> **Alternativa sem instalar nada:** o site já está no ar em
+> **https://api-filmes-qggs.onrender.com** — nesse caso troque
+> `http://localhost:3000` por essa URL em todos os comandos abaixo (não precisa
+> rodar `npm start`). Único detalhe: no plano gratuito o banco reseta quando o
+> servidor reinicia por inatividade, então filmes criados não ficam salvos pra
+> sempre.
 
 > 🔐 **`POST` e `PUT` agora são rotas protegidas** (só o `GET` é público). Antes de
 > criar ou atualizar um filme você precisa fazer login e usar o token — veja o
